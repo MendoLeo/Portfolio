@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leo – AI & Data Science Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --text: #eaeaea;
+      --card: #1b1b1b;
+      --border: #2a2a2a;
+      --accent: #4caf50;
+    }
+    .light-mode {
+      --bg: #ffffff;
+      --text: #111111;
+      --card: #f4f4f4;
+      --border: #dddddd;
+      --accent: #2e7d32;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.5s, color 0.5s;
+      line-height: 1.7;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      z-index: 1000;
+      animation: fadeIn 1s ease;
+    }
+    nav .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+    nav a {
+      color: var(--text);
+      margin-left: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .toggle-btn {
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      transition: 0.3s;
+    }
+    .toggle-btn:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HEADER */
+    header {
+      padding: 130px 20px 80px;
+      text-align: center;
+      animation: slideUp 1s ease;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+    header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 20px auto 0;
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      margin-top: 60px;
+      font-size: 2rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+      animation: fadeIn 1.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--accent);
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 40px 0;
+      opacity: 0.7;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <img src="leo.png" alt="Leo Photo" />
+      <strong>Leo</strong>
+    </div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <span class="toggle-btn" onclick="toggleMode()">Light / Dark</span>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Leo – AI & Data Science Portfolio</h1>
+    <p>Data Scientist & AI Engineer specializing in Speech Technologies (TTS, ASR, S2ST), NLP for low-resource languages, predictive modeling, and applied machine learning for Africa.</p>
+  </header>
+
+  <div class="container">
+
+    <h2 id="about">About Me</h2>
+    <p>I build AI systems end-to-end—from data acquisition to modeling and deployment. My work focuses on African languages, low-resource NLP, speech technologies, and applied machine learning in telecom, health, agriculture, and accessibility.</p>
+
+    <h2>Core Expertise</h2>
+    <ul>
+      <li>NLP & Speech Technologies (TTS, ASR, S2ST)</li>
+      <li>Machine Learning & Predictive Analytics</li>
+      <li>Dataset Engineering & Linguistic Resource Creation</li>
+      <li>REST APIs (FastAPI) & Deployment</li>
+      <li>Statistical Analysis & Visualization</li>
+    </ul>
+
+    <h2 id="projects">Main Projects</h2>
+    <div class="grid">
+      <div class="card"><h3>Modular TTS Dataset Pipeline</h3><p>Full pipeline for low-resource TTS dataset creation.</p></div>
+      <div class="card"><h3>Cameroonian Dialects TTS</h3><p>Datasets for 3 dialects using community contributions.</p></div>
+      <div class="card"><h3>48-Language Evaluation Corpus</h3><p>Benchmark dataset for African languages.</p></div>
+      <div class="card"><h3>Realtime denoising Api</h3><p>Denoising api for realtime social media voice and call</p></div>
+      <div class="card"><h3>Deaf Cine</h3><p>Sign Language Translation for movies into sign language.</p></div>
+      <div class="card"><h3>Movie dataset Analysis</h3><p>Explore movie dataset to answers some questions.</p></div>
+      <div class="card"><h3>Telecom Churn Prediction</h3><p>Predictive modeling for retention.</p></div>
+    </div>
+
+    <h2>Projects in Progress</h2>
+    <div class="grid">
+      <div class="card"><h3>Cocoa Price Forecasting</h3><p>Time-series forecasting using LSTM/Prophet.</p></div>
+      <div class="card"><h3>Stroke Detection</h3><p>Clinical ML with SHAP interpretability.</p></div>
+      <div class="card"><h3>Why cameroonian start-up aren't succed as chinese ones?</h3><p>Critical analysis of startups informations</p></div>
+      <div class="card"><h3>Air Draw</h3><p>advanced air draw board for nursery schools</p></div>
+      
+    </div>
+
+    <h2 id="contact">Contact</h2>
+    <p>Email: leomendoolame@gmail.com</p>
+    <p>GitHub: https://github.com/MendoLeo </p>
+    <p>LinkedIn: https://www.linkedin.com/in/leo-mendo-olame-317a67253/ </p>
+
+  </div>
+
+  <footer>© 2025 Leo – AI & Data Science Portfolio</footer>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle('light-mode');
+    }
+  </script>
+
+</body>
+</html>
